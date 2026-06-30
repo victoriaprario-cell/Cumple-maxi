@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumple Maxi! ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root { --bg-pastel-blue: #e0f2fe; --bg-pastel-pink: #fce7f3; --nj-pink: #ff82b2; --nj-blue: #3b82f6; --nj-dark: #1e1b4b; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: linear-gradient(135deg, var(--bg-pastel-blue) 0%, var(--bg-pastel-pink) 100%); font-family: 'Outfit', sans-serif; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+        body::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px); background-size: 30px 30px; z-index: 0; pointer-events: none; }
+        .card-wrapper { position: relative; width: 380px; height: 610px; perspective: 1000px; z-index: 2; }
+        .envelope { position: absolute; width: 100%; height: 100%; background: #ffffff; border: 4px solid var(--nj-dark); border-radius: 24px; box-shadow: 12px 12px 0px var(--nj-dark); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); overflow: hidden; }
+        .envelope:hover { transform: scale(1.03) translateY(-5px); }
+        .seal { width: 90px; height: 90px; background: var(--nj-pink); border: 4px solid var(--nj-dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 4px 4px 0px var(--nj-dark); margin-bottom: 20px; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+        .seal i { font-size: 40px; color: #fff; -webkit-text-stroke: 2px var(--nj-dark); }
+        .envelope-text { font-family: 'Fredoka', sans-serif; font-size: 24px; color: var(--nj-dark); font-weight: 700; text-align: center; padding: 0 20px; }
+        .envelope-subtext { font-size: 14px; color: #6b7280; margin-top: 10px; text-transform: uppercase; letter-spacing: 2px; font-weight: bold; }
+        .birthday-card { position: absolute; width: 100%; height: 100%; background: #ffffff; border: 4px solid var(--nj-dark); border-radius: 24px; box-shadow: 12px 12px 0px var(--nj-pink); padding: 22px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; transform: translateY(110%) scale(0.8); opacity: 0; transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1); pointer-events: none; background-image: radial-gradient(circle at 10% 20%, rgba(244, 63, 94, 0.05) 0%, transparent 40%), radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.05) 0%, transparent 40%); }
+        .card-wrapper.open .envelope { transform: translateY(-110%) rotate(-5deg); opacity: 0; pointer-events: none; }
+        .card-wrapper.open .birthday-card { transform: translateY(0) scale(1); opacity: 1; pointer-events: auto; }
+        .card-header { width: 100%; display: flex; justify-content: space-between; font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--nj-pink); border-bottom: 2px dashed #fbcfe8; padding-bottom: 8px; }
+
+        .bunny-container { width: 120px; height: 120px; display: flex; align-items: center; justify-content: center; margin: 5px 0; animation: float 3s ease-in-out infinite; }
+        .bunny-container .bunny-emoji { font-size: 70px; filter: drop-shadow(3px 3px 0px var(--nj-dark)); }
+        @keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-6px) rotate(3deg); } }
+
+        .hbd-maxi { font-family: 'Fredoka', sans-serif; font-size: 28px; color: var(--nj-blue); font-weight: 700; -webkit-text-stroke: 1px var(--nj-dark); text-shadow: 3px 3px 0px var(--bg-pastel-pink); }
+        .bright-text { font-family: 'Fredoka', sans-serif; font-size: 18px; line-height: 1.35; color: var(--nj-dark); text-align: center; font-weight: 600; margin: 5px 0; background: linear-gradient(120deg, #db2777, #3b82f6, #db2777); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textShine 3s linear infinite; }
+        @keyframes textShine { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
+        .sparkle-decor { display: flex; gap: 8px; color: #facc15; font-size: 16px; }
+
+        .youtube-container { width: 100%; border: 3px solid var(--nj-dark); border-radius: 16px; overflow: hidden; box-shadow: 4px 4px 0px var(--nj-dark); height: 90px; background: #000; margin-top: 5px; }
+        .youtube-container iframe { width: 100%; height: 100%; border: none; display: block; }
+
+        .play-hint { font-size: 11px; color: #6b7280; text-align: center; font-weight: 600; }
+
+        .action-button { background: #fff; border: 3px solid var(--nj-dark); padding: 8px 16px; border-radius: 50px; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 13px; color: var(--nj-dark); cursor: pointer; box-shadow: 4px 4px 0px var(--nj-dark); transition: all 0.2s ease; display: flex; align-items: center; gap: 10px; }
+        .action-button:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--nj-dark); }
+
+        #sparkleCanvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+        .instructions { margin-top: 25px; font-size: 13px; font-weight: bold; color: var(--nj-dark); text-transform: uppercase; letter-spacing: 1.5px; background: rgba(255, 255, 255, 0.7); padding: 8px 16px; border-radius: 50px; border: 2px solid var(--nj-dark); box-shadow: 3px 3px 0px var(--nj-dark); z-index: 2; }
+    </style>
+</head>
+<body>
+    <canvas id="sparkleCanvas"></canvas>
+    <div class="card-wrapper" id="cardWrapper">
+        <div class="envelope" onclick="openCard()">
+            <div class="seal"><i class="fa-solid fa-heart"></i></div>
+            <div class="envelope-text">Hiciste clic en un deseo...</div>
+            <div class="envelope-subtext">Toca para abrir ✨</div>
+        </div>
+        <div class="birthday-card">
+            <div class="card-header"><span>Bunnies Club 🐰</span><span>Track 01</span></div>
+
+            <div class="hbd-maxi">¡Feliz Cumple, Maxi! 🎂</div>
+
+            <div class="bunny-container">
+                <span class="bunny-emoji">🐰</span>
+            </div>
+
+            <div class="sparkle-decor"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <div class="bright-text">¡Que tengas un día tan brillante como un comeback de NewJeans!</div>
+
+            <button class="action-button" onclick="celebrate()"><i class="fa-solid fa-wand-magic-sparkles"></i> ¡Lanzar Más Brillo!</button>
+
+            <audio id="bgAudio" src="attention.mp3" controls style="width:100%; margin-top:5px;"></audio>
+            <div class="play-hint">🎵 Sonando: Attention - NewJeans</div>
+        </div>
+    </div>
+    <div class="instructions" id="hint">Abre el sobre</div>
+    <script>
+        const wrapper = document.getElementById('cardWrapper'); const hint = document.getElementById('hint');
+
+        function openCard() {
+            wrapper.classList.add('open');
+            hint.innerHTML = "¡Feliz cumple! 🎵";
+            celebrate();
+            const audio = document.getElementById('bgAudio');
+            audio.play().catch(() => { /* el navegador bloqueó autoplay, el usuario puede tocar play manual */ });
+        }
+
+        const canvas = document.getElementById('sparkleCanvas'); const ctx = canvas.getContext('2d');
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resizeCanvas); resizeCanvas();
+        let particles = []; const colors = ['#fbcfe8', '#bfdbfe', '#fef08a', '#c084fc', '#6ee7b7', '#ff82b2'];
+        class Particle {
+            constructor(x, y) { this.x = x; this.y = y; this.size = Math.random() * 12 + 5; this.speedX = Math.random() * 8 - 4; this.speedY = Math.random() * -10 - 3; this.gravity = 0.25; this.color = colors[Math.floor(Math.random() * colors.length)]; this.angle = Math.random() * Math.PI * 2; this.spinSpeed = Math.random() * 0.1 - 0.05; this.opacity = 1; this.type = Math.random() > 0.5 ? 'star' : 'heart'; }
+            update() { this.speedY += this.gravity; this.x += this.speedX; this.y += this.speedY; this.angle += this.spinSpeed; this.opacity -= 0.015; }
+            draw() { ctx.save(); ctx.translate(this.x, this.y); ctx.rotate(this.angle); ctx.globalAlpha = this.opacity; ctx.fillStyle = this.color; ctx.strokeStyle = '#1e1b4b'; ctx.lineWidth = 1.5; ctx.beginPath(); if (this.type === 'star') { for (let i = 0; i < 4; i++) { ctx.lineTo(0, -this.size); ctx.rotate(Math.PI / 4); ctx.lineTo(0, -this.size / 2.5); ctx.rotate(Math.PI / 4); } } else { ctx.moveTo(0, -this.size / 4); ctx.bezierCurveTo(-this.size/2, -this.size, -this.size, -this.size/2, 0, this.size/1.5); ctx.bezierCurveTo(this.size, -this.size/2, this.size/2, -this.size, 0, -this.size/4); } ctx.fill(); ctx.stroke(); ctx.restore(); }
+        }
+        function handleParticles() { for (let i = 0; i < particles.length; i++) { particles[i].update(); particles[i].draw(); if (particles[i].opacity <= 0) { particles.splice(i, 1); i--; } } }
+        function animate() { ctx.clearRect(0, 0, canvas.width, canvas.height); handleParticles(); requestAnimationFrame(animate); }
+        animate();
+        function celebrate() { const rect = wrapper.getBoundingClientRect(); const x = rect.left + rect.width / 2; const y = rect.top + rect.height / 3; for (let i = 0; i < 60; i++) { particles.push(new Particle(x, y)); } }
+    </script>
+</body>
+</html>
